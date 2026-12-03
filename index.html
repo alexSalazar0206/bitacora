@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora de Vuelo y Ruta • Cumpleaños</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Oswald:wght@400;600;700&family=Special+Elite&family=Montserrat:wght@400;600&display=swap');
+
+        :root {
+            --bg-black: #050505;
+            --card-black: #111111;
+            --card-dark: #090909;
+            --gold-border: #eab308;
+            --gold-bright: #facc15;
+            --gold-main: #eab308;
+            --gold-dark: #a16207;
+            --ok-green: #22c55e;
+            --err-red: #ef4444;
+            --text-main: #fef9c3;
+            --text-dim: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-image:
+                radial-gradient(circle at 50% 10%, rgba(234, 179, 8, 0.14) 0%, transparent 60%),
+                repeating-linear-gradient(0deg, rgba(250, 204, 21, 0.025) 0px, rgba(250, 204, 21, 0.025) 1px, transparent 1px, transparent 6px);
+        }
+
+        .panel {
+            max-width: 440px;
+            width: 100%;
+            background: linear-gradient(170deg, var(--card-black) 0%, var(--card-dark) 100%);
+            border: 2px solid var(--gold-border);
+            border-radius: 18px;
+            padding: 20px 16px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.92), 0 0 25px rgba(234, 179, 8, 0.14), inset 0 0 18px rgba(0, 0, 0, 0.7);
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+        }
+
+        .hud-left { color: var(--gold-bright); }
+        .hud-timer { color: var(--gold-main); font-weight: 700; }
+        .hud-xp { color: var(--text-main); }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid rgba(234, 179, 8, 0.65);
+            color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.1);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+
+        .intro-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #f3f4f6;
+            margin-bottom: 18px;
+        }
+
+        .intro-text-compact {
+            margin-bottom: 10px;
+        }
+
+        .hero-emojis {
+            font-size: 2.3rem;
+            margin: 8px 0 12px;
+        }
+
+        .angle-readout {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .angle-strong {
+            color: var(--gold-bright);
+        }
+
+        .memory-emoji {
+            font-size: 1.7rem;
+        }
+
+        .ticket-label {
+            font-family: 'Oswald', sans-serif;
+            color: var(--gold-bright);
+            letter-spacing: 1.5px;
+            font-size: 0.82rem;
+        }
+
+        .ticket-main {
+            font-weight: 700;
+            margin: 6px 0;
+            color: #fff;
+        }
+
+        .ticket-sign {
+            font-size: 0.84rem;
+            color: var(--text-dim);
+        }
+
+        .center { text-align: center; }
+
+        .btn {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            touch-action: manipulation;
+        }
+
+        .btn:active:not(:disabled) { transform: scale(0.97); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+            color: #050505;
+            box-shadow: 0 4px 0 #713f12;
+        }
+
+        .btn-navy {
+            background: linear-gradient(180deg, #27272a 0%, #141416 100%);
+            color: var(--gold-bright);
+            border-color: var(--gold-main);
+            box-shadow: 0 4px 0 #000000;
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+            color: #fff;
+            box-shadow: 0 4px 0 #450a0a;
+        }
+
+        .briefing-box {
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+
+        .briefing-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+        }
+
+        .briefing-desc {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #f3f4f6;
+            margin-bottom: 8px;
+        }
+
+        .briefing-rule {
+            font-size: 0.8rem;
+            color: var(--gold-main);
+            font-weight: 600;
+        }
+
+        .status-banner {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.92rem;
+            letter-spacing: 0.8px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .status-win {
+            display: block;
+            background: rgba(34, 197, 94, 0.16);
+            border: 1px solid var(--ok-green);
+            color: #86efac;
+        }
+
+        .status-lose {
+            display: block;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid var(--err-red);
+            color: #fca5a5;
+        }
+
+        .retry-wrap {
+            display: none;
+            margin-top: 10px;
+        }
+
+        /* JUEGO 1: Pista de aterrizaje + Volante */
+        .runway-scene {
+            height: 170px;
+            border-radius: 12px;
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            background: linear-gradient(180deg, #070707 0%, #1c1908 54%, #18181b 54%, #060606 100%);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .runway-road {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 110px;
+            height: 78px;
+            background: #121214;
+            transform: translateX(-50%) perspective(140px) rotateX(35deg);
+            border-left: 2px dashed rgba(250, 204, 21, 0.55);
+            border-right: 2px dashed rgba(250, 204, 21, 0.55);
+        }
+
+        .runway-center-line {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            height: 70px;
+            background: repeating-linear-gradient(
+                to bottom,
+                var(--gold-bright) 0px,
+                var(--gold-bright) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            transform: translateX(-50%);
+        }
+
+        .plane-landing {
+            position: absolute;
+            top: 38%;
+            left: 50%;
+            font-size: 2.6rem;
+            transform: translate(-50%, -50%) rotate(0deg);
+            transition: transform 0.08s ease-out;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.85));
+        }
+
+        .wheel-panel {
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .steering-wheel {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            border: 6px solid var(--gold-bright);
+            box-shadow: inset 0 0 0 3px #18181b, 0 4px 10px rgba(0,0,0,0.75);
+            position: relative;
+            transition: transform 0.1s ease-out;
+        }
+
+        .steering-wheel::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 4px;
+            right: 4px;
+            height: 5px;
+            background: var(--gold-main);
+            transform: translateY(-50%);
+        }
+
+        .steering-wheel::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fef08a;
+            transform: translate(-50%, -50%);
+        }
+
+        .steer-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* JUEGO 2: Esquivar pájaros */
+        .sky-box {
+            height: 196px;
+            border-radius: 12px;
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            background: linear-gradient(180deg, #070707 0%, #171406 100%);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .jet-icon {
+            position: absolute;
+            font-size: 1.95rem;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .bird-icon {
+            position: absolute;
+            font-size: 1.45rem;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .pad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        .pad-btn {
+            padding: 12px 8px;
+            border-radius: 9px;
+            border: 1px solid rgba(234, 179, 8, 0.55);
+            background: #141416;
+            color: var(--gold-bright);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .pad-btn:active {
+            background: #2b2408;
+            transform: scale(0.95);
+        }
+
+        .pad-blank { visibility: hidden; }
+
+        /* JUEGO 3: Trivia */
+        .question-card {
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #f3f4f6;
+        }
+
+        .choice-btn {
+            width: 100%;
+            text-align: left;
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            background: #121214;
+            color: var(--text-main);
+            font-size: 0.83rem;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .choice-btn:hover:not(:disabled) { border-color: var(--gold-bright); }
+
+        /* JUEGO 4: Nota */
+        .challenge-prompt {
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        textarea.note-box {
+            width: 100%;
+            min-height: 115px;
+            border-radius: 10px;
+            border: 1px solid rgba(234, 179, 8, 0.55);
+            background: #070707;
+            color: var(--gold-bright);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            padding: 11px;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+
+        /* RECUERDO */
+        .memory-screen { display: none; }
+
+        .memory-card {
+            background: rgba(0, 0, 0, 0.82);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            border-left: 4px solid var(--gold-bright);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 12px 0 16px;
+        }
+
+        .memory-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .memory-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
+            color: var(--gold-bright);
+        }
+
+        .memory-text {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #f3f4f6;
+        }
+
+        /* FINAL */
+        .final-screen { display: none; text-align: center; }
+
+        .ticket-box {
+            background: rgba(0, 0, 0, 0.88);
+            border: 1.5px solid var(--gold-bright);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 14px 0;
+        }
+
+        .stamp {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border: 2px solid var(--gold-bright);
+            color: var(--gold-bright);
+            font-family: 'Special Elite', monospace;
+            font-size: 0.8rem;
+            transform: rotate(-3deg);
+        }
+
+        .screen-hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="hud">
+        <span class="hud-left" id="hud-stage">HANGAR</span>
+        <span class="hud-timer" id="hud-timer">TIEMPO: --</span>
+        <span class="hud-xp">XP: <span id="hud-xp">0</span></span>
+    </div>
+
+    <!-- 1. INTRODUCCIÓN -->
+    <div id="intro-screen" class="center">
+        <span class="tag">Edición Cumpleaños</span>
+        <div class="hero-emojis">✈️ 🛩️ 🏍️ 🏎️</div>
+        <h1>Feliz Cumpleaños, Mi Amor</h1>
+        <p class="intro-text">
+            Preparé este pequeño viaje interactivo para ti con cuatro retos distintos entre cielos, pista y recuerdos. Toma el control, supera cada prueba y desbloquea lo que escribí para ti.
+        </p>
+        <button class="btn btn-gold" onclick="startJourney()">Iniciar vuelo</button>
+    </div>
+
+    <!-- 2. ENUNCIADO ANTES DE CADA JUEGO -->
+    <div id="briefing-screen" class="screen-hidden">
+        <span class="tag" id="b-tag">MISIÓN 1 DE 4</span>
+        <div class="briefing-box">
+            <h2 class="briefing-title" id="b-title">Título del juego</h2>
+            <p class="briefing-desc" id="b-desc">De qué trata el juego...</p>
+            <p class="briefing-rule" id="b-rule">Cómo se juega...</p>
+        </div>
+        <button class="btn btn-gold" onclick="beginActiveGame()">Iniciar juego</button>
+    </div>
+
+    <!-- 3. JUEGO ACTIVO -->
+    <div id="active-game-screen" class="screen-hidden">
+        <div id="status-banner" class="status-banner"></div>
+
+        <!-- JUEGO 1: PISTA + VOLANTE -->
+        <div id="game-1" class="screen-hidden">
+            <div class="runway-scene">
+                <div class="runway-road"></div>
+                <div class="runway-center-line"></div>
+                <div class="plane-landing" id="plane-1">✈️</div>
+            </div>
+            <div class="wheel-panel center">
+                <div class="steering-wheel" id="steering-wheel"></div>
+                <div class="angle-readout">
+                    Ángulo del avión: <strong id="angle-val" class="angle-strong">0°</strong> (Aterriza entre -8° y 8°)
+                </div>
+                <div class="steer-btns">
+                    <button class="btn btn-navy" id="btn-turn-left" onpointerdown="turnYoke(-11)">◀ Girar Izq</button>
+                    <button class="btn btn-navy" id="btn-turn-right" onpointerdown="turnYoke(11)">Girar Der ▶</button>
+                </div>
+            </div>
+            <button class="btn btn-gold" id="btn-land" onclick="landPlane()">Aterrizar</button>
+        </div>
+
+        <!-- JUEGO 2: ESQUIVAR PÁJAROS -->
+        <div id="game-2" class="screen-hidden">
+            <div class="sky-box" id="sky-box">
+                <div class="jet-icon" id="jet-icon">🛩️</div>
+            </div>
+            <div class="pad-grid">
+                <div class="pad-blank"></div>
+                <button class="pad-btn" id="pad-up" onpointerdown="stepJet(0, -16)">▲</button>
+                <div class="pad-blank"></div>
+                <button class="pad-btn" id="pad-left" onpointerdown="stepJet(-16, 0)">◀</button>
+                <button class="pad-btn" id="pad-down" onpointerdown="stepJet(0, 16)">▼</button>
+                <button class="pad-btn" id="pad-right" onpointerdown="stepJet(16, 0)">▶</button>
+            </div>
+        </div>
+
+        <!-- JUEGO 3: ADIVINAR / OPCIONES -->
+        <div id="game-3" class="screen-hidden">
+            <div class="question-card">
+                Un avión comercial vuela hacia el oeste a velocidad constante de crucero y a altitud constante. La Tierra gira hacia el este. Si el avión mantiene su velocidad aire constante y no hay viento, ¿qué ocurre con su distancia recorrida sobre el suelo en comparación con volar hacia el este bajo las mismas condiciones?
+            </div>
+            <button class="choice-btn" onclick="pickOption('A')">A) Recorre más distancia sobre el suelo yendo hacia el oeste por la rotación de la Tierra.</button>
+            <button class="choice-btn" onclick="pickOption('B')">B) Recorre menos distancia sobre el suelo yendo hacia el oeste por la rotación de la Tierra.</button>
+            <button class="choice-btn" onclick="pickOption('C')">C) Recorre exactamente la misma distancia sobre el suelo en el mismo tiempo de vuelo.</button>
+        </div>
+
+        <!-- JUEGO 4: NOTA PERSONAL -->
+        <div id="game-4" class="screen-hidden">
+            <div class="challenge-prompt">
+                Te reto a decir 5 cosas que te gusten de mí, y digas qué es lo que más te gustó de conocerme.
+            </div>
+            <textarea id="note-field" class="note-box" placeholder="Escribe aquí las 5 cosas que te gustan de mí y qué es lo que más te gustó de conocerme..."></textarea>
+            <button class="btn btn-gold" id="btn-send-note" onclick="sendNote()">Enviar nota y ganar</button>
+        </div>
+
+        <div id="retry-wrap" class="retry-wrap">
+            <button class="btn btn-red" onclick="retryFromBriefing()">Intentar de nuevo</button>
+        </div>
+    </div>
+
+    <!-- 4. RECUERDO DESBLOQUEADO -->
+    <div id="memory-screen" class="memory-screen">
+        <div class="status-banner status-win">¡GANASTE EL JUEGO! +250 XP</div>
+        <div class="memory-card">
+            <div class="memory-top">
+                <span class="memory-emoji" id="mem-icon">🛫</span>
+                <h3 class="memory-title" id="mem-title">Título</h3>
+            </div>
+            <p class="memory-text" id="mem-text">Texto</p>
+        </div>
+        <button class="btn btn-navy" id="btn-next-stage" onclick="nextStage()">Continuar</button>
+    </div>
+
+    <!-- 5. CIERRE FINAL -->
+    <div id="final-screen" class="final-screen">
+        <span class="tag">1,000 XP • ¡Ganaste el Viaje!</span>
+        <h1>¡Por toda una vida juntos!</h1>
+        <p class="intro-text intro-text-compact">
+            No importa si es por aire, en cuatro ruedas o sobre dos: mi lugar favorito en el mundo siempre será de copiloto a tu lado.
+        </p>
+        <div class="ticket-box">
+            <p class="ticket-label">PASE OFICIAL DE COPILOTO</p>
+            <p class="ticket-main">VÁLIDO PARA TODOS NUESTROS PRÓXIMOS SUEÑOS</p>
+            <p class="ticket-sign">Con todo mi amor, hoy y siempre ❤️</p>
+            <div class="stamp">APROBADO DE POR VIDA</div>
+        </div>
+        <button class="btn btn-gold" onclick="restartAll()">Volver al inicio</button>
+    </div>
+</div>
+
+<!-- Configuración Firebase + Firestore para guardar la nota del Juego 4 -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDaaXuWuLM7cVLB7B5unCYq3_7_gpMwSBE",
+        authDomain: "cumple-bitacora.firebaseapp.com",
+        projectId: "cumple-bitacora",
+        storageBucket: "cumple-bitacora.firebasestorage.app",
+        messagingSenderId: "338184660086",
+        appId: "1:338184660086:web:2ebe8ff45350a002beeb57",
+        measurementId: "G-SC48L5C4NS"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    window.guardarNotaEnFirebase = async function(textoNota) {
+        try {
+            localStorage.setItem("ultima_nota_cumple", JSON.stringify({
+                respuesta: textoNota,
+                fecha: new Date().toLocaleString()
+            }));
+        } catch (e) {}
+
+        try {
+            await addDoc(collection(db, "notas_cumpleanos"), {
+                respuesta: textoNota,
+                creadoEn: serverTimestamp()
+            });
+        } catch (err) {}
+    };
+</script>
+
+<script>
+    const levels = [
+        {
+            hud: "JUEGO 1 • PISTA",
+            tag: "MISIÓN 1 DE 4",
+            title: "Aterrizaje con el volante",
+            desc: "El avión se aproxima a la pista de aterrizaje y está inclinado. Debes enderezarlo usando el volante antes de que se acabe el tiempo.",
+            rule: "Cómo jugar: Toca 'Girar Izq' o 'Girar Der' hasta dejar el avión cerca de 0° y luego presiona 'Aterrizar'.",
+            time: 12,
+            icon: "🛫",
+            memTitle: "Donde empezó nuestra ruta",
+            memText: "Desde el primer momento en que coincidimos, supe que contigo el viaje iba a ser diferente. Gracias por llegar a mi vida y darle tanta emoción y alegría desde el primer día."
+        },
+        {
+            hud: "JUEGO 2 • AVES",
+            tag: "MISIÓN 2 DE 4",
+            title: "Esquivar pájaros en vuelo",
+            desc: "Las aves vienen desde arriba y desde los lados en el cielo. Muévete en todas direcciones para esquivarlas hasta que termine el tiempo.",
+            rule: "Cómo jugar: Usa ▲ ▼ ◀ ▶ para subir, bajar o ir a los lados y evitar chocar.",
+            time: 16,
+            icon: "🏍️",
+            memTitle: "Nuestros mejores momentos",
+            memText: "Admiro la pasión que le pones a todo lo que amas. Cada salida, cada conversación hasta tarde y cada risa compartida se han vuelto mis recuerdos favoritos."
+        },
+        {
+            hud: "JUEGO 3 • RETO",
+            tag: "MISIÓN 3 DE 4",
+            title: "Adivina y demuestra tu lógica",
+            desc: "Lee el enunciado de aviación y elige la opción correcta para superar este tramo.",
+            rule: "Cómo jugar: Selecciona A, B o C antes de que se agote el tiempo.",
+            time: 25,
+            icon: "🏎️",
+            memTitle: "Lo que más admiro de ti",
+            memText: "Tu determinación, tu nobleza y la forma en que me cuidas me hacen sentir la persona más afortunada. Eres mi equipo, mi apoyo y mi mejor compañía."
+        },
+        {
+            hud: "JUEGO 4 • TU NOTA",
+            tag: "MISIÓN 4 DE 4",
+            title: "Tu nota para este viaje",
+            desc: "Este último reto es para que dejes plasmado lo que más te gustó de conocerme.",
+            rule: "Cómo jugar: Responde el reto en el recuadro y toca 'Enviar nota y ganar'. No te deja pasar si lo dejas vacío.",
+            time: 0,
+            icon: "🌍",
+            memTitle: "Todo lo que nos falta por vivir",
+            memText: "Hoy celebramos un año más de tu vida, y yo celebro tener el privilegio de verte cumplir tus metas. Que nunca te falten motores rugiendo, cielos despejados y sueños por conquistar."
+        }
+    ];
+
+    let currentIdx = 0;
+    let xp = 0;
+    let timeLeft = 0;
+    let timerHandle = null;
+    let birdHandle = null;
+    let spawnCounter = 0;
+    let playing = false;
+
+    // Juego 1
+    let yokeAngle = 22;
+
+    // Juego 2
+    let jetPosX = 50;
+    let jetPosY = 55;
+    let birdList = [];
+
+    function stopLoops() {
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+        if (birdHandle) { clearInterval(birdHandle); birdHandle = null; }
+    }
+
+    function startJourney() {
+        currentIdx = 0;
+        xp = 0;
+        document.getElementById('hud-xp').innerText = xp;
+        document.getElementById('intro-screen').style.display = 'none';
+        showBriefing();
+    }
+
+    function showBriefing() {
+        stopLoops();
+        playing = false;
+        const lv = levels[currentIdx];
+
+        document.getElementById('active-game-screen').style.display = 'none';
+        document.getElementById('memory-screen').style.display = 'none';
+        document.getElementById('final-screen').style.display = 'none';
+        document.getElementById('briefing-screen').style.display = 'block';
+
+        document.getElementById('hud-stage').innerText = lv.hud;
+        document.getElementById('hud-timer').innerText = lv.time > 0 ? `TIEMPO: ${lv.time}s` : "TIEMPO: LIBRE";
+        document.getElementById('b-tag').innerText = lv.tag;
+        document.getElementById('b-title').innerText = lv.title;
+        document.getElementById('b-desc').innerText = lv.desc;
+        document.getElementById('b-rule').innerText = lv.rule;
+    }
+
+    function beginActiveGame() {
+        stopLoops();
+        playing = true;
+        const lv = levels[currentIdx];
+
+        document.getElementById('briefing-screen').style.display = 'none';
+        document.getElementById('active-game-screen').style.display = 'block';
+
+        const banner = document.getElementById('status-banner');
+        banner.className = 'status-banner';
+        banner.style.display = 'none';
+        document.getElementById('retry-wrap').style.display = 'none';
+
+        document.getElementById('game-1').style.display = 'none';
+        document.getElementById('game-2').style.display = 'none';
+        document.getElementById('game-3').style.display = 'none';
+        document.getElementById('game-4').style.display = 'none';
+
+        if (lv.time > 0) {
+            timeLeft = lv.time;
+            document.getElementById('hud-timer').innerText = `TIEMPO: ${timeLeft}s`;
+            timerHandle = setInterval(() => {
+                if (!playing) return;
+                timeLeft--;
+                document.getElementById('hud-timer').innerText = `TIEMPO: ${Math.max(0, timeLeft)}s`;
+                if (timeLeft <= 0) {
+                    if (currentIdx === 1) {
+                        handleWin();
+                    } else {
+                        handleLoss("Se acabó el tiempo antes de completar el reto.");
+                    }
+                }
+            }, 1000);
+        }
+
+        if (currentIdx === 0) startGame1();
+        if (currentIdx === 1) startGame2();
+        if (currentIdx === 2) startGame3();
+        if (currentIdx === 3) startGame4();
+    }
+
+    // --- JUEGO 1 ---
+    function startGame1() {
+        document.getElementById('game-1').style.display = 'block';
+        document.getElementById('btn-turn-left').disabled = false;
+        document.getElementById('btn-turn-right').disabled = false;
+        document.getElementById('btn-land').disabled = false;
+        yokeAngle = Math.random() > 0.5 ? 24 : -24;
+        drawYokeAndPlane();
+    }
+
+    function turnYoke(delta) {
+        if (!playing) return;
+        yokeAngle = Math.max(-42, Math.min(42, yokeAngle + delta));
+        drawYokeAndPlane();
+    }
+
+    function drawYokeAndPlane() {
+        const deg = Math.round(yokeAngle);
+        document.getElementById('plane-1').style.transform = `translate(-50%, -50%) rotate(${deg}deg)`;
+        document.getElementById('steering-wheel').style.transform = `rotate(${deg * 1.5}deg)`;
+        document.getElementById('angle-val').innerText = `${deg}°`;
+    }
+
+    function landPlane() {
+        if (!playing) return;
+        const deg = Math.round(yokeAngle);
+        if (deg >= -8 && deg <= 8) {
+            handleWin();
+        } else {
+            handleLoss(`Aterrizaste desnivelado (${deg}°). Debías dejarlo entre -8° y 8°.`);
+        }
+    }
+
+    // --- JUEGO 2 ---
+    function startGame2() {
+        document.getElementById('game-2').style.display = 'block';
+        document.querySelectorAll('#game-2 .pad-btn').forEach(b => b.disabled = false);
+
+        jetPosX = 50;
+        jetPosY = 55;
+        birdList = [];
+        spawnCounter = 0;
+
+        const sky = document.getElementById('sky-box');
+        sky.querySelectorAll('.bird-icon').forEach(el => el.remove());
+        drawJet();
+
+        spawnBirdFromSide(sky, 'top');
+
+        birdHandle = setInterval(() => {
+            if (!playing) return;
+            spawnCounter++;
+
+            if (spawnCounter % 11 === 0 && birdList.length < 5) {
+                const sides = ['top', 'left', 'right'];
+                const chosenSide = sides[spawnCounter % sides.length];
+                spawnBirdFromSide(sky, chosenSide);
+            }
+
+            for (let i = birdList.length - 1; i >= 0; i--) {
+                const b = birdList[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.el.style.left = b.x + '%';
+                b.el.style.top = b.y + '%';
+
+                if (Math.abs(b.x - jetPosX) < 10 && Math.abs(b.y - jetPosY) < 11) {
+                    handleLoss("¡Un ave impactó tu avión! Muévete arriba, abajo o a los lados para esquivarlas.");
+                    return;
+                }
+
+                if (b.y > 112 || b.x < -12 || b.x > 112) {
+                    b.el.remove();
+                    birdList.splice(i, 1);
+                }
+            }
+        }, 80);
+    }
+
+    function spawnBirdFromSide(sky, side) {
+        let x = 50, y = -6, vx = 0, vy = 2.6;
+        const baseSpeed = 2.4 + Math.random() * 1.1;
+
+        if (side === 'top') {
+            x = 15 + Math.random() * 70;
+            y = -6;
+            vx = (Math.random() - 0.5) * 0.8;
+            vy = baseSpeed;
+        } else if (side === 'left') {
+            x = -6;
+            y = 18 + Math.random() * 64;
+            vx = baseSpeed * 1.05;
+            vy = (Math.random() - 0.5) * 0.7;
+        } else {
+            x = 106;
+            y = 18 + Math.random() * 64;
+            vx = -baseSpeed * 1.05;
+            vy = (Math.random() - 0.5) * 0.7;
+        }
+
+        const el = document.createElement('div');
+        el.className = 'bird-icon';
+        el.innerText = '🦅';
+        el.style.left = x + '%';
+        el.style.top = y + '%';
+        sky.appendChild(el);
+
+        birdList.push({ x, y, vx, vy, el });
+    }
+
+    function stepJet(dx, dy) {
+        if (!playing) return;
+        jetPosX = Math.max(12, Math.min(88, jetPosX + dx));
+        jetPosY = Math.max(16, Math.min(86, jetPosY + dy));
+        drawJet();
+    }
+
+    function drawJet() {
+        const el = document.getElementById('jet-icon');
+        el.style.left = jetPosX + '%';
+        el.style.top = jetPosY + '%';
+    }
+
+    // --- JUEGO 3 ---
+    function startGame3() {
+        document.getElementById('game-3').style.display = 'block';
+        document.querySelectorAll('#game-3 .choice-btn').forEach(b => b.disabled = false);
+    }
+
+    function pickOption(opt) {
+        if (!playing) return;
+        if (opt === 'C') {
+            handleWin();
+        } else {
+            handleLoss("Esa no es la respuesta correcta. Piensa en la velocidad aire constante y sin viento.");
+        }
+    }
+
+    // --- JUEGO 4 ---
+    function startGame4() {
+        document.getElementById('game-4').style.display = 'block';
+        document.getElementById('btn-send-note').disabled = false;
+    }
+
+    function sendNote() {
+        if (!playing) return;
+        const val = document.getElementById('note-field').value.trim();
+        if (!val) {
+            const banner = document.getElementById('status-banner');
+            banner.className = 'status-banner status-lose';
+            banner.innerText = "No puedes pasar si no escribes tu respuesta. ¡Completa el reto!";
+            banner.style.display = 'block';
+            return;
+        }
+        if (typeof window.guardarNotaEnFirebase === "function") {
+            window.guardarNotaEnFirebase(val);
+        }
+        handleWin();
+    }
+
+    function handleLoss(reason) {
+        playing = false;
+        stopLoops();
+        document.querySelectorAll('#active-game-screen button').forEach(btn => {
+            if (!btn.closest('#retry-wrap')) btn.disabled = true;
+        });
+        const banner = document.getElementById('status-banner');
+        banner.className = 'status-banner status-lose';
+        banner.innerText = `PERDISTE — ${reason}`;
+        banner.style.display = 'block';
+        document.getElementById('retry-wrap').style.display = 'block';
+    }
+
+    function retryFromBriefing() {
+        showBriefing();
+    }
+
+    function handleWin() {
+        playing = false;
+        stopLoops();
+        xp += 250;
+        document.getElementById('hud-xp').innerText = xp;
+
+        const banner = document.getElementById('status-banner');
+        banner.className = 'status-banner status-win';
+        banner.innerText = "¡GANASTE! Desbloqueando recuerdo...";
+        banner.style.display = 'block';
+
+        setTimeout(() => {
+            const lv = levels[currentIdx];
+            document.getElementById('active-game-screen').style.display = 'none';
+            document.getElementById('memory-screen').style.display = 'block';
+            document.getElementById('mem-icon').innerText = lv.icon;
+            document.getElementById('mem-title').innerText = lv.memTitle;
+            document.getElementById('mem-text').innerText = lv.memText;
+
+            document.getElementById('btn-next-stage').innerText =
+                currentIdx === levels.length - 1 ? "Ver regalo final" : "Siguiente juego";
+        }, 900);
+    }
+
+    function nextStage() {
+        currentIdx++;
+        if (currentIdx < levels.length) {
+            showBriefing();
+        } else {
+            document.getElementById('memory-screen').style.display = 'none';
+            document.getElementById('hud-stage').innerText = "COMPLETADO";
+            document.getElementById('hud-timer').innerText = "LISTO";
+            document.getElementById('final-screen').style.display = 'block';
+        }
+    }
+
+    function restartAll() {
+        stopLoops();
+        document.getElementById('final-screen').style.display = 'none';
+        document.getElementById('hud-stage').innerText = "HANGAR";
+        document.getElementById('hud-timer').innerText = "TIEMPO: --";
+        document.getElementById('hud-xp').innerText = "0";
+        document.getElementById('note-field').value = "";
+        document.getElementById('intro-screen').style.display = 'block';
+    }
+</script>
+</body>
+</html>
